@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import Note from "@/components/note/Note.astro";
 import SocialList from "@/components/SocialList.astro";
@@ -62,8 +63,12 @@ const latestNotes = allNotes
 		</section>
 	)}
 	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl">
+		<h2 class="title text-accent mb-6 flex items-center gap-3 text-xl">
 			<a href="/posts/">Posts</a>
+			<a class="text-accent hover:text-link" href="/rss.xml" target="_blank">
+				<span class="sr-only">Posts RSS feed</span>
+				<Icon aria-hidden="true" class="h-5 w-5" focusable="false" name="mdi:rss" />
+			</a>
 		</h2>
 		<ul class="space-y-4" role="list">
 			{latestPosts.map((p) => (
