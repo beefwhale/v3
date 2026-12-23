@@ -1,17 +1,33 @@
 ---
 import PageLayout from "@/layouts/Base.astro";
+import { siteConfig } from "@/site.config";
 
 const meta = {
 	description: "miscellanous stuff",
 	title: "Other",
 };
+
+const gifPath = "/blog-button.gif?v=2";
+const buttonUrl = new URL(gifPath, siteConfig.url);
+const buttonHtml = `<a href="${siteConfig.url}"><img src="${buttonUrl}" alt="blogwhale"></a>`;
 ---
 
 <PageLayout meta={meta}>
 	<h1 class="title mb-12">shtuff I like</h1>
 	<div class="prose prose-sm prose-cactus max-w-none">
 		<ul class="list-inside list-disc" role="list">
-      <li> https://iter.ca/ </li>
+			<li>
+				https://iter.ca/ great reference on png compression but overall an interesting blogger
+			</li>
 		</ul>
 	</div>
+	<section class="mt-12" aria-labelledby="blog-button-heading">
+		<a class="inline-block" href="/">
+			<img src={gifPath} width="88" height="31" alt="blogwhale" />
+		</a>
+		<details class="mt-3">
+			<summary class="text-accent cursor-pointer">embed blogwhale</summary>
+			<pre class="mt-3 overflow-x-auto rounded border p-3 text-xs"><code>{buttonHtml}</code></pre>
+		</details>
+	</section>
 </PageLayout>
