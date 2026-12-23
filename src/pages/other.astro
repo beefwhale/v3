@@ -7,9 +7,16 @@ const meta = {
 	title: "Other",
 };
 
-const gifPath = "/blog-button.gif?v=2";
-const buttonUrl = new URL(gifPath, siteConfig.url);
-const buttonHtml = `<a href="${siteConfig.url}"><img src="${buttonUrl}" alt="blogwhale"></a>`;
+const blogButton = { name: "blogwhale", href: "/", src: "/buttons/blog-button.gif" };
+const imageUrl = new URL(blogButton.src, siteConfig.url);
+const embedHtml = `<a href="${siteConfig.url}"><img src="${imageUrl}" alt="${blogButton.name}"></a>`;
+
+const buttons = [
+	blogButton,
+	{ name: "Linux Mint", href: "https://linuxmint.com/", src: "/buttons/linux-mint.gif" },
+	{ name: "A Short Hike", href: "https://ashorthike.com/", src: "/buttons/a-short-hike.png" },
+	{ name: "TOEM", href: "https://www.somethingwemade.se/toem/", src: "/buttons/toem.png" },
+];
 ---
 
 <PageLayout meta={meta}>
@@ -21,13 +28,17 @@ const buttonHtml = `<a href="${siteConfig.url}"><img src="${buttonUrl}" alt="blo
 			</li>
 		</ul>
 	</div>
-	<section class="mt-12" aria-labelledby="blog-button-heading">
-		<a class="inline-block" href="/">
-			<img src={gifPath} width="88" height="31" alt="blogwhale" />
-		</a>
+	<section class="mt-12" aria-label="Web buttons">
+		<div class="flex flex-wrap gap-2">
+			{buttons.map(({ name, href, src }) => (
+				<a href={href}>
+					<img src={src} width="88" height="31" alt={name} />
+				</a>
+			))}
+		</div>
 		<details class="mt-3">
-			<summary class="text-accent cursor-pointer">embed blogwhale</summary>
-			<pre class="mt-3 overflow-x-auto rounded border p-3 text-xs"><code>{buttonHtml}</code></pre>
+			<summary class="text-accent cursor-pointer">embed {blogButton.name}</summary>
+			<pre class="mt-3 overflow-x-auto rounded border p-3 text-xs"><code>{embedHtml}</code></pre>
 		</details>
 	</section>
 </PageLayout>

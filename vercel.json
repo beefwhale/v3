@@ -17,6 +17,10 @@
         "dest": "https://beefwhale.github.io/v2/$1"
       },
       {
+        "src": "^/(blog-button[.]gif|blog-button[.]png|linux-mint[.]gif)$",
+        "dest": "/buttons/$1"
+      },
+      {
         "handle": "filesystem"
       }
     ]
