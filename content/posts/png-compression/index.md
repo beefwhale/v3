@@ -1,7 +1,7 @@
 ---
 title: The fun tidbits of Portable Network Graphics (PNG)!
 description: "A quick read on how the png stores and compresses images, lossless"
-publishDate: 26 October 2026
+publishDate: 30 Dec 2026
 tags:
 - today I learned
 ---
